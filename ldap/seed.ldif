@@ -1,0 +1,210 @@
+# ---------------------------------------------------------------------------
+# VulnLab LDAP Directory – Seed Data
+# ---------------------------------------------------------------------------
+# Loaded automatically by osixia/openldap via --copy-service.
+# The base entry (dc=vulnlab,dc=local) is created by the container itself;
+# we only need to add the OU and user entries below.
+# ---------------------------------------------------------------------------
+
+# -- Organisational Unit for users -----------------------------------------
+dn: ou=users,dc=vulnlab,dc=local
+objectClass: organizationalUnit
+ou: users
+
+# -- Regular user: John Doe ------------------------------------------------
+dn: uid=jdoe,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: jdoe
+cn: John Doe
+sn: Doe
+mail: jdoe@vulnlab.local
+userPassword: password123
+telephoneNumber: 555-0101
+description: Regular employee - IT Department
+
+# -- Regular user: Alice Smith ---------------------------------------------
+dn: uid=asmith,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: asmith
+cn: Alice Smith
+sn: Smith
+mail: asmith@vulnlab.local
+userPassword: alice2024
+telephoneNumber: 555-0102
+description: Team Lead - Development
+
+# -- Regular user: Bob Wilson ----------------------------------------------
+dn: uid=bwilson,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: bwilson
+cn: Bob Wilson
+sn: Wilson
+mail: bwilson@vulnlab.local
+userPassword: bobsecure
+telephoneNumber: 555-0103
+description: Manager - Operations
+
+# -- Regular user: Carlos Rivera -------------------------------------------
+dn: uid=crivera,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: crivera
+cn: Carlos Rivera
+sn: Rivera
+mail: crivera@vulnlab.local
+userPassword: carlos99
+telephoneNumber: 555-0104
+description: Senior Developer - Backend Team
+
+# -- Regular user: Diana Chen ----------------------------------------------
+dn: uid=dchen,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: dchen
+cn: Diana Chen
+sn: Chen
+mail: dchen@vulnlab.local
+userPassword: d1anaCh3n
+telephoneNumber: 555-0105
+description: Security Analyst - SOC
+
+# -- Regular user: Erik Johansson ------------------------------------------
+dn: uid=ejohansson,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: ejohansson
+cn: Erik Johansson
+sn: Johansson
+mail: ejohansson@vulnlab.local
+userPassword: erikpass1
+telephoneNumber: 555-0106
+description: Network Engineer - Infrastructure
+
+# -- Regular user: Fatima Al-Hassan ----------------------------------------
+dn: uid=falhassan,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: falhassan
+cn: Fatima Al-Hassan
+sn: Al-Hassan
+mail: falhassan@vulnlab.local
+userPassword: fatima2025
+telephoneNumber: 555-0107
+description: Project Manager - PMO
+
+# -- Regular user: George Tanaka ------------------------------------------
+dn: uid=gtanaka,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: gtanaka
+cn: George Tanaka
+sn: Tanaka
+mail: gtanaka@vulnlab.local
+userPassword: g30rgeT
+telephoneNumber: 555-0108
+description: Database Administrator - Data Team
+
+# -- Regular user: Hannah Williams -----------------------------------------
+dn: uid=hwilliams,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: hwilliams
+cn: Hannah Williams
+sn: Williams
+mail: hwilliams@vulnlab.local
+userPassword: hWill2024
+telephoneNumber: 555-0109
+description: Frontend Developer - UI Team
+
+# -- Regular user: Ivan Petrov ---------------------------------------------
+dn: uid=ipetrov,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: ipetrov
+cn: Ivan Petrov
+sn: Petrov
+mail: ipetrov@vulnlab.local
+userPassword: ivanP123
+telephoneNumber: 555-0110
+description: DevOps Engineer - Platform Team
+
+# -- Regular user: Julia Santos --------------------------------------------
+dn: uid=jsantos,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: jsantos
+cn: Julia Santos
+sn: Santos
+mail: jsantos@vulnlab.local
+userPassword: juliaSec
+telephoneNumber: 555-0111
+description: Compliance Officer - GRC
+
+# -- Regular user: Kevin O'Brien -------------------------------------------
+dn: uid=kobrien,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: kobrien
+cn: Kevin O'Brien
+sn: O'Brien
+mail: kobrien@vulnlab.local
+userPassword: k3vinOB
+telephoneNumber: 555-0112
+description: Help Desk Technician - IT Support
+
+# -- Regular user: Lisa Nguyen ---------------------------------------------
+dn: uid=lnguyen,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: lnguyen
+cn: Lisa Nguyen
+sn: Nguyen
+mail: lnguyen@vulnlab.local
+userPassword: lisaN2025
+telephoneNumber: 555-0113
+description: QA Engineer - Testing
+
+# -- Regular user: Mark Thompson -------------------------------------------
+dn: uid=mthompson,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: mthompson
+cn: Mark Thompson
+sn: Thompson
+mail: mthompson@vulnlab.local
+userPassword: markTh0mp
+telephoneNumber: 555-0114
+description: CTO - Executive
+
+# -- Regular user: Nina Kowalski -------------------------------------------
+dn: uid=nkowalski,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: nkowalski
+cn: Nina Kowalski
+sn: Kowalski
+mail: nkowalski@vulnlab.local
+userPassword: n1naKow
+telephoneNumber: 555-0115
+description: HR Specialist - Human Resources
+
+# -- Regular user: Omar Farooq --------------------------------------------
+dn: uid=ofarooq,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: ofarooq
+cn: Omar Farooq
+sn: Farooq
+mail: ofarooq@vulnlab.local
+userPassword: 0marFq99
+telephoneNumber: 555-0116
+description: Cloud Architect - Infrastructure
+
+# -- Regular user: Priya Sharma -------------------------------------------
+dn: uid=psharma,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: psharma
+cn: Priya Sharma
+sn: Sharma
+mail: psharma@vulnlab.local
+userPassword: priyaS26
+telephoneNumber: 555-0117
+description: Data Scientist - Analytics
+
+# -- Service account (contains the FLAG) -----------------------------------
+dn: uid=svc-backup,ou=users,dc=vulnlab,dc=local
+objectClass: inetOrgPerson
+uid: svc-backup
+cn: Backup Service
+sn: Service
+mail: svc-backup@vulnlab.local
+userPassword: Sup3rS3cur3Bkp!
+telephoneNumber: 555-0199
+description: FLAG{ld4p_1nj3ct10n_d4t4_3xf1l_2025}

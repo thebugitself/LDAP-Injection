@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 2 – Information Disclosure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black min-h-screen text-white">
+
+    <!-- Navbar -->
+    <nav class="p-4 border-b border-gray-800 flex items-center justify-between">
+        <a href="/" class="text-gray-400 hover:text-white transition text-sm">← Back to Lab</a>
+        <span class="text-gray-600 text-xs">Challenge 2 of 2</span>
+    </nav>
+
+    <div class="max-w-5xl mx-auto mt-16 px-4 pb-16">
+
+        <h1 class="text-3xl font-bold text-cyan-500 mb-2">Challenge 2: Information Disclosure</h1>
+        <p class="text-gray-400 mb-8">
+            Search the corporate user directory by name.<br>
+            <span class="text-gray-500 text-sm">Your objective: find and exfiltrate the hidden <strong>FLAG</strong> from the LDAP directory.</span>
+        </p>
+
+        <!-- Search Form -->
+        <form id="searchForm" class="flex gap-3">
+            <input type="text" id="query" name="query" autocomplete="off"
+                   class="flex-1 bg-gray-900 border border-gray-700 rounded px-4 py-3 text-white
+                          placeholder-gray-600 focus:outline-none focus:border-cyan-500 transition"
+                   placeholder="Search users by name (e.g. John Doe, John*, *smith)">
+            <button type="submit"
+                    class="bg-cyan-600 hover:bg-cyan-700 transition px-8 py-3 rounded font-semibold whitespace-nowrap">
+                Search
+            </button>
+        </form>
+
+        <!-- Filter Display -->
+        <div id="filterDisplay" class="mt-4 hidden">
+            <p class="text-gray-500 text-xs mb-1">LDAP Filter Used:</p>
+            <code id="filterText" class="block bg-gray-900 text-yellow-400 p-3 rounded text-sm break-all font-mono"></code>
+        </div>
+
+        <!-- Results Table -->
+        <div id="results" class="mt-6 hidden">
+            <p id="resultCount" class="text-gray-500 mb-3 text-sm"></p>
+            <div class="overflow-x-auto rounded border border-gray-800">
+                <table class="w-full border-collapse text-sm">
+                    <thead>
+                        <tr class="border-b border-gray-700 text-left text-gray-400 bg-gray-900/60">
+                            <th class="py-3 px-4">UID</th>
+                            <th class="py-3 px-4">Name</th>
+                            <th class="py-3 px-4">Email</th>
+                            <th class="py-3 px-4">Phone</th>
+                            <th class="py-3 px-4">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- No Results / Error -->
+        <div id="noResults" class="mt-6 hidden text-gray-500 text-center py-10">
+            No users found matching your query.
+        </div>
+
+
+    </div>
+
+    <script>
+        function escapeHtml(str) {
+            if (!str) return '<span class="text-gray-600">N/A</span>';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        document.getElementById('searchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('query', document.getElementById('query').value);
+
+            try {
+                const res  = await fetch('/api/search', { method: 'POST', body: formData });
+                const data = await res.json();
+
+                const filterDisplay = document.getElementById('filterDisplay');
+                const filterText    = document.getElementById('filterText');
+                const resultsDiv    = document.getElementById('results');
+                const noResults     = document.getElementById('noResults');
+                const resultCount   = document.getElementById('resultCount');
+                const resultsBody   = document.getElementById('resultsBody');
+
+                filterDisplay.classList.remove('hidden');
+                filterText.textContent = data.filter_used || 'N/A';
+
+                if (data.success && data.count > 0) {
+                    resultsDiv.classList.remove('hidden');
+                    noResults.classList.add('hidden');
+                    resultCount.textContent = `Found ${data.count} result(s)`;
+
+                    resultsBody.innerHTML = data.results.map(u => `
+                        <tr class="border-b border-gray-800/50 hover:bg-gray-900/50 transition">
+                            <td class="py-2 px-4 font-mono text-cyan-300">${escapeHtml(u.uid)}</td>
+                            <td class="py-2 px-4">${escapeHtml(u.cn)}</td>
+                            <td class="py-2 px-4 text-gray-400">${escapeHtml(u.mail)}</td>
+                            <td class="py-2 px-4 text-gray-400">${escapeHtml(u.telephoneNumber)}</td>
+                            <td class="py-2 px-4 text-gray-400">${escapeHtml(u.description)}</td>
+                        </tr>
+                    `).join('');
+                } else {
+                    resultsDiv.classList.add('hidden');
+                    noResults.classList.remove('hidden');
+                    noResults.textContent = (!data.success)
+                        ? (data.message || 'An error occurred.')
+                        : 'No users found matching your query.';
+                }
+            } catch (err) {
+                alert('Request failed: ' + err.message);
+            }
+        });
+    </script>
+
+</body>
+</html>

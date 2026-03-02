@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 1 – Authentication Bypass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black min-h-screen text-white">
+
+    <!-- Navbar -->
+    <nav class="p-4 border-b border-gray-800 flex items-center justify-between">
+        <a href="/" class="text-gray-400 hover:text-white transition text-sm">← Back to Lab</a>
+        <span class="text-gray-600 text-xs">Challenge 1 of 2</span>
+    </nav>
+
+    <div class="max-w-xl mx-auto mt-16 px-4 pb-16">
+
+        <h1 class="text-3xl font-bold text-red-500 mb-2">Challenge 1: Authentication Bypass</h1>
+        <p class="text-gray-400 mb-8">
+            This login form authenticates users against an LDAP directory.<br>
+            <span class="text-gray-500 text-sm">Your objective: log in <strong>without</strong> valid credentials.</span>
+        </p>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4">
+            <div>
+                <label for="username" class="block text-gray-400 mb-1 text-sm">Username</label>
+                <input type="text" id="username" name="username" autocomplete="off"
+                       class="w-full bg-gray-900 border border-gray-700 rounded px-4 py-3 text-white
+                              placeholder-gray-600 focus:outline-none focus:border-red-500 transition"
+                       placeholder="Enter username">
+            </div>
+            <div>
+                <label for="password" class="block text-gray-400 mb-1 text-sm">Password</label>
+                <input type="text" id="password" name="password" autocomplete="off"
+                       class="w-full bg-gray-900 border border-gray-700 rounded px-4 py-3 text-white
+                              placeholder-gray-600 focus:outline-none focus:border-red-500 transition"
+                       placeholder="Enter password">
+            </div>
+            <button type="submit"
+                    class="w-full bg-red-600 hover:bg-red-700 transition py-3 rounded font-semibold text-lg">
+                Login
+            </button>
+        </form>
+
+        <!-- Result -->
+        <div id="result" class="mt-6 hidden">
+            <div id="resultContent" class="p-4 rounded border"></div>
+        </div>
+
+        <!-- Filter Display -->
+        <div id="filterDisplay" class="mt-4 hidden">
+            <p class="text-gray-500 text-xs mb-1">LDAP Filter Used:</p>
+            <code id="filterText" class="block bg-gray-900 text-yellow-400 p-3 rounded text-sm break-all font-mono"></code>
+        </div>
+
+
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('username', document.getElementById('username').value);
+            formData.append('password', document.getElementById('password').value);
+
+            try {
+                const res  = await fetch('/api/login', { method: 'POST', body: formData });
+                const data = await res.json();
+
+                const resultDiv     = document.getElementById('result');
+                const resultContent = document.getElementById('resultContent');
+                const filterDisplay = document.getElementById('filterDisplay');
+                const filterText    = document.getElementById('filterText');
+
+                resultDiv.classList.remove('hidden');
+                filterDisplay.classList.remove('hidden');
+
+                if (data.success) {
+                    resultContent.className = 'p-4 rounded border border-green-500 bg-green-500/10 text-green-400';
+                    resultContent.innerHTML  =
+                        `<p class="font-bold text-lg">${data.message}</p>
+                         <p class="mt-2 text-sm text-gray-400">UID: ${data.user.uid} &nbsp;|&nbsp; Email: ${data.user.mail}</p>`;
+                } else {
+                    resultContent.className = 'p-4 rounded border border-red-800 bg-red-500/10 text-red-400';
+                    resultContent.innerHTML  = `<p>${data.message}</p>`;
+                }
+
+                filterText.textContent = data.filter_used || 'N/A';
+            } catch (err) {
+                alert('Request failed: ' + err.message);
+            }
+        });
+    </script>
+
+</body>
+</html>
